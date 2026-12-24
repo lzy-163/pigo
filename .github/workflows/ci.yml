@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [ master ]
+    branches: ['codex/s19-**']
   pull_request:
     branches: [ master ]
 
@@ -43,7 +43,7 @@ jobs:
 
       - name: Build project
         id: makefile
-        run: sudo make
+        run: chmod +x ./build.sh && sudo make
   test:
     name: Test
     strategy:
