@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [ master ]
+    branches: ['codex/s19-**']
   pull_request:
     branches: [ master ]
 
@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       matrix:
         go-version: [~1.21, ~1.22]
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-latest, macos-15]
     runs-on: ${{ matrix.os }}
     env:
       GO111MODULE: "on"
@@ -24,7 +24,7 @@ jobs:
           go-version: ${{ matrix.go-version }}
 
       - name: Cache-Go
-        uses: actions/cache@v1
+        uses: actions/cache@v4
         with:
           path: |
             ~/go/pkg/mod              # Module download cache
@@ -43,7 +43,7 @@ jobs:
 
       - name: Build project
         id: makefile
-        run: sudo make
+        run: chmod +x ./build.sh && sudo make
   test:
     name: Test
     strategy:
@@ -51,7 +51,7 @@ jobs:
         go-version: [~1.21, ~1.22]
         platform:
           - ubuntu-latest
-          - macos-latest
+          - macos-15
     runs-on: ${{ matrix.platform }}
     steps:
       - name: Checkout
@@ -59,7 +59,7 @@ jobs:
         with:
           fetch-depth: 0
       - name: Set up Go
-        uses: actions/setup-go@v2
+        uses: actions/setup-go@v4
         with:
           go-version: ${{ matrix.go-version }}
       - name: Run tests
